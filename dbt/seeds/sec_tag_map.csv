@@ -9,3 +9,9 @@ eps_diluted,us-gaap,EarningsPerShareDiluted,USD/shares,1,Diluted earnings per sh
 eps_diluted,us-gaap,EarningsPerShareBasicAndDiluted,USD/shares,2,Used when basic and diluted are the same
 shares_outstanding,dei,EntityCommonStockSharesOutstanding,shares,1,Shares on the filing's cover page
 shares_outstanding,us-gaap,CommonStockSharesOutstanding,shares,2,Shares on the balance sheet
+dividends_paid,us-gaap,PaymentsOfDividendsCommonStock,USD,1,Cash paid to common shareholders (cash flow statement)
+dividends_paid,us-gaap,PaymentsOfDividends,USD,2,Cash paid for all dividends; can include preferred
+dividends_paid,us-gaap,PaymentsOfOrdinaryDividends,USD,3,Cash paid for ordinary dividends; used by CL EOG JNJ MSM
+dividends_paid,us-gaap,DividendsCommonStockCash,USD,4,Cash dividends declared on common stock (equity statement)
+dividends_paid,us-gaap,DividendsCommonStock,USD,5,Dividends declared on common stock (equity statement)
+dividends_paid,us-gaap,DividendsCash,USD,6,Cash dividends declared; last fallback

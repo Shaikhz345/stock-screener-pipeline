@@ -54,3 +54,24 @@ revenue, net income, and diluted EPS from SEC company facts.
   Market cap and P/E use only counts with status ok
 - This supersedes the earlier plan to cover V via market cap / net income;
   V's P/E will also be blank
+
+
+## Units errors in filings (2026-12-19)
+- MDT's August 2026 filing reported net income in millions labeled as
+  dollars (4,801 instead of 4,801,000,000). Staging keeps the latest
+  filing, so the bad values replaced the good ones for 2022-2026
+- Rule: a nonzero full-year USD figure under $1M is skipped, so the next
+  tag in priority is used. MDT falls back to ProfitLoss (about 0.75%
+  higher; includes minority owners' share)
+- Trade-off: a genuine result under $1M would also be skipped; not
+  realistic for this universe
+- net_income_tag added for audit. Verified: no company has net income
+  under $1M after the fix
+
+## Known issue: duplicate fiscal year labels (found 2026-12-19, not fixed)
+- original_filing_fiscal_year is calculated per tag, so when a company
+  switches tags, older periods take the new filing's year. Clusters in
+  2009 (first XBRL year) and 2018 (new revenue tags)
+- Recent duplicates affect CRM 2025, SAIA 2024, ECL 2023, ORCL 2023,
+  NVDA 2022, SNOW 2022. Latest-year metrics are unaffected (chosen by
+  fiscal_year_end); prior-year columns would be. To be fixed next

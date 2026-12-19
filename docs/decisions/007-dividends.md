@@ -10,7 +10,26 @@ Two models cover dividends:
 - int_prices__dividends: one row per universe ticker with trailing yield,
   payment frequency, dividend status, and growth streak
 
-Payout ratio needs earnings and is added separately (Step 10d, part 2).
+
+## Payout ratio (Step 10d, part 2, 2026-12-19)
+- payout_ratio = dividends paid / net income, same fiscal year, in
+  int_sec__annual_financials. Both numbers come from the same SEC filing,
+  so no share count is needed
+- Chosen over TTM dividends / EPS (mixes periods) and TTM dividends x
+  shares / net income (blank for V, MA, UPS, WSO). This option fills
+  all four multi-class companies
+- dividends_paid tag priority (sec_tag_map): 1 PaymentsOfDividendsCommonStock,
+  2 PaymentsOfDividends, 3 PaymentsOfOrdinaryDividends (CL, EOG, JNJ, MSM),
+  4 DividendsCommonStockCash, 5 DividendsCommonStock, 6 DividendsCash.
+  Cash paid comes before dividends declared. PaymentsOfDividendsMinorityInterest
+  is excluded (paid to minority owners of subsidiaries)
+- PaymentsOfDividends can include preferred dividends (PG: about 3% above
+  its common-only figure); accepted
+- Blank when net income is zero or negative, or no dividend figure is
+  reported (TSLA, SAIA, SNOW). The screener can show 0% for
+  dividend_status = none
+- Verified: 34 of 37 stocks filled; most 20-80%. Over 100% is real for
+  CVX (103.7%) and TXN (100.0%); UPS 96.9%
 
 ## Definitions
 - dividend_yield: dividends with ex-dates in the last 12 months, divided
