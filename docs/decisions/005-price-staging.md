@@ -27,3 +27,14 @@ calculated in dbt from raw columns, not taken from the vendor.
 - 114,678 rows, matching the backfill total
 - 0 duplicate ticker-date pairs
 - 300 rows from daily loads (50 tickers x 6 days), 114,378 from backfill
+
+
+
+## Adjusted prices verified (2026-12-19)
+- int_prices__adjusted calculates split-adjusted and total-return prices
+  from close_price, split_factor, and dividend_cash
+- AAPL's 2020 4-for-1 split shows no artificial drop in split_adj_close
+- Against Tiingo's current adjClose (Dec 19 pull): max difference 0.034%
+- Against Tiingo's adjClose stored in the Nov 13 backfill: 0.5% to 1.5%
+  drift for dividend payers (UPS, CVX, MRK, XOM, KO), confirming that
+  stored vendor adjustments go stale
