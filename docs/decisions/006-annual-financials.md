@@ -41,3 +41,16 @@ revenue, net income, and diluted EPS from SEC company facts.
 - 37 companies (all stocks except TSM)
 - Fiscal year labels correct for AAPL, NVDA, HD, and JNJ
 - XOM history restored from its predecessor CIK
+
+
+## Shares outstanding (2026-12-19)
+- Multi-class companies (V, MA, UPS, WSO) report cover-page shares per
+  class, so no current total share count exists in the flattened data
+- Options considered: manual overrides, parsing per-class filing data,
+  diluted weighted-average shares, a paid vendor, or leaving them blank
+- Decision: leave market cap and P/E blank for these companies (Option E)
+- Rule, not a list: share_count_status marks counts as missing, stale
+  (over 400 days old), or not_comparable (no US-GAAP financials, e.g. TSM).
+  Market cap and P/E use only counts with status ok
+- This supersedes the earlier plan to cover V via market cap / net income;
+  V's P/E will also be blank
