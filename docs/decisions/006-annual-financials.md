@@ -74,4 +74,5 @@ revenue, net income, and diluted EPS from SEC company facts.
   2009 (first XBRL year) and 2018 (new revenue tags)
 - Recent duplicates affect CRM 2025, SAIA 2024, ECL 2023, ORCL 2023,
   NVDA 2022, SNOW 2022. Latest-year metrics are unaffected (chosen by
-  fiscal_year_end); prior-year columns would be. To be fixed next
+  fiscal_year_end); prior-year columns would be. Deferred: 10f selects
+  latest and prior years by fiscal_year_end, not by label

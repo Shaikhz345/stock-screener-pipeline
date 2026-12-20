@@ -42,3 +42,26 @@ positive earnings; otherwise it is blank
 ## Trade-offs
 - Overrides are manual and must be reviewed when tickers are added
 - Small sectors (Chems, Durbl, Money) get no P/E comparison until the universe grows
+
+
+## Built (Step 10e, 2026-12-20)
+- Model: int_sec__sectors, one row per universe ticker (50)
+- Columns: sic_code, industry (SEC sic_description), sector, sector_name,
+  sector_source, fama_french_sector
+- ETFs have no SIC code: sector is blank and sector_source is
+  not_applicable. Filter ETFs with asset_type, not sector
+- XOM has two SEC registrations; the profile marked current in
+  cik_history is used
+- fama_french_sector is kept so Step 11 can flag stale ticker overrides
+  (an override that matches the Fama-French answer is no longer needed)
+
+## Verified (2026-12-20)
+- 50 rows; 12 ETFs not_applicable
+- Ticker overrides: V, MA to Money; MMM, MSA to Manuf; PG, CL, CHD to
+  NoDur. None is stale
+- Rule override: CSX, UNP, UPS, SAIA to Trans
+- Other: ICFI, RSG, WM (3 of 38, about 8%, under the 10% limit)
+- Sector sizes: BusEq 9, Manuf 5, NoDur 4, Trans 4, Enrgy 3, Hlth 3,
+  Shops 3, Other 3, Money 2, Chems 1, Durbl 1
+- For 10f: the 3-stock minimum for pe_vs_sector should count stocks with
+  a valid P/E (Shops has only 2 because WSO's is blank)
