@@ -4,7 +4,6 @@
 -- back on that day's basis.
 -- Market cap, size category, and P/E are on each ticker's newest row only:
 -- share counts are current only (decision 008).
--- Dividend growth years are added in pass 2b.
 
 with prices as (
     select
@@ -122,6 +121,8 @@ combined as (
         coalesce(dw.ttm_split_adj_dividends, 0) * pw.later_split_multiple
             / nullif(pw.close_price, 0)                                as dividend_yield,
         f.payout_ratio,
+        -- Streak through the last full calendar year before this day; ETFs blank
+        case when u.asset_type = 'Stock' then dy.growth_years end      as dividend_growth_years,
         case
             when dw.ttm_regular_count = 0             then 'None'
             when dw.ttm_regular_count >= 10           then 'Monthly'
@@ -148,6 +149,9 @@ combined as (
         and f.price_date = pw.price_date
     left join {{ ref('int_sec__shares_outstanding') }} so
         on so.ticker = pw.ticker
+    left join {{ ref('int_prices__dividend_years') }} dy
+        on  dy.ticker        = pw.ticker
+        and dy.dividend_year = year(pw.price_date) - 1    
 )
 
 select
@@ -179,6 +183,7 @@ select
          then market_cap / earnings_latest_fy end           as pe_ratio,
     dividend_yield,
     payout_ratio,
+    dividend_growth_years,
     payment_frequency,
     dividend_status
 from combined

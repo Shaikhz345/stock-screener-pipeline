@@ -1,6 +1,6 @@
 # 008: Screener table
 
-**Status:** Accepted (pass 2a of 2b)
+**Status:** Accepted
 **Date:** 2026-12-20
 
 ## Decision
@@ -74,3 +74,21 @@
 - Latest and prior fiscal years are 350 to 380 days apart for every stock
 - Known display issue: CRM's latest year is labeled 2025; Salesforce
   calls it fiscal 2026 (decision 006 label bug). Values are correct
+
+
+## Pass 2b: dividend growth years (2026-12-20)
+- New model int_prices__dividend_years: one row per stock per full
+  calendar year, with the growth streak as it stood at the end of that
+  year. One definition, used by both int_prices__dividends (newest year)
+  and screener_daily
+- dividend_growth_years on each day = the streak through the last full
+  calendar year before that day. ETFs blank
+- A stock's first full year of data has a blank streak, not 0: there is
+  no earlier year to compare with
+
+## Verified (2026-12-20, pass 2b)
+- int_prices__dividends unchanged after the refactor (same 11 stocks
+  below 8+, same values)
+- Newest screener rows match int_prices__dividends (0 differences)
+- RSG grows 1 to 8 from 2019 to 2026; MMM reaches 6 in 2024 and drops to
+  0 in 2025 after its 2024 cut; both blank 2016 to 2018

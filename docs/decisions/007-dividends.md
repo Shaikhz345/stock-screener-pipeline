@@ -156,3 +156,9 @@ reach. JNJ, KO, PG and others have far longer real streaks.
 - EOG and RSG corrected to 8+; MSM 4, MLI 5, MMM 0, NVDA 2, CRM 2,
   ICFI 0, INTC suspended
 - No stock has a special in the last 12 months
+
+
+## Streak moved to its own model (2026-12-20)
+- The yearly streak calculation now lives in int_prices__dividend_years
+  (decision 008, pass 2b). int_prices__dividends reads its newest year.
+  Results unchanged
