@@ -44,6 +44,11 @@ ranked as (
             partition by ticker, taxonomy, tag, unit, period_start, period_end
             order by filed_date asc, accession asc
         ) as original_filing_fiscal_year,
+                -- Date this period was first reported, before any later re-filing
+        first_value(filed_date) over (
+            partition by ticker, taxonomy, tag, unit, period_start, period_end
+            order by filed_date asc, accession asc
+        ) as original_filed_date,
         row_number() over (
             partition by ticker, taxonomy, tag, unit, period_start, period_end
             order by filed_date desc, accession desc
@@ -67,6 +72,7 @@ select
     filing_fiscal_year,
     filing_fiscal_period,
     original_filing_fiscal_year,
+    original_filed_date,
     form,
     filed_date,
     accession,

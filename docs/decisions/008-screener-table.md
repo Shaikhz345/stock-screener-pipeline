@@ -1,6 +1,6 @@
 # 008: Screener table
 
-**Status:** Accepted (pass 1 of 2)
+**Status:** Accepted (pass 2a of 2b)
 **Date:** 2026-12-20
 
 ## Decision
@@ -45,3 +45,32 @@
 - No close above its 52-week high or below its low; 12,424 blank 52-week
   rows
 - NVDA split (2024-06-10): price and 52-week values drop 10x on the same day
+
+
+
+## Pass 2a: fundamentals, market cap, P/E (2026-12-20)
+- A fiscal year counts as known from the date its numbers were first
+  filed (original_filed_date in staging; first_filed_date in annual
+  financials, the earliest across that year's metrics). Later re-filings
+  do not move this date
+- Latest and prior fiscal years are chosen by fiscal_year_end, not by
+  label (labels are unreliable, decision 006)
+- Columns: latest_fiscal_year, fiscal_year_start, fiscal_year_end,
+  revenue_latest_fy, revenue_prior_fy, earnings_latest_fy,
+  earnings_prior_fy, payout_ratio
+- market_cap, market_cap_category, pe_ratio: each ticker's newest row
+  only. Share counts are current only, so older market caps would be
+  wrong by every buyback or issuance since. A share count history could
+  fill these later
+- market_cap_category: Large over $10B, Mid $2B to $10B, Small under $2B
+- pe_ratio: market cap / latest-year earnings; blank when earnings are
+  zero or negative or share_count_status is not ok
+
+## Verified (2026-12-20, pass 2a)
+- 33 stocks with market cap (V, MA, UPS, WSO, TSM blank); 33 of 115,878
+  rows
+- AAPL switches to fiscal 2025 on 2025-10-31, its 10-K filing date, not
+  at year end (no look-ahead)
+- Latest and prior fiscal years are 350 to 380 days apart for every stock
+- Known display issue: CRM's latest year is labeled 2025; Salesforce
+  calls it fiscal 2026 (decision 006 label bug). Values are correct

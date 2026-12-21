@@ -15,6 +15,7 @@ annual_facts as (
         f.value,
         f.tag,
         f.filed_date,
+        f.original_filed_date,
         m.metric,
         m.priority
     from {{ ref('stg_sec__company_facts') }} as f
@@ -54,7 +55,8 @@ yearly as (
         max(case when metric = 'dividends_paid' then value end)   as dividends_paid,
         max(case when metric = 'revenue'        then tag end)     as revenue_tag,
         max(case when metric = 'dividends_paid' then tag end)     as dividends_tag,
-        max(filed_date)                                           as latest_filed_date
+        max(filed_date)                                           as latest_filed_date,
+        min(original_filed_date)                                  as first_filed_date
     from best_tag
     where tag_rank = 1
     group by ticker, period_end
