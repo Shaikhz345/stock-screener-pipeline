@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: screener_daily
+    description: One row per ticker per trading day. Every column is as of its own day.
+    data_tests:
+      - unique:
+          name: screener_daily_unique_ticker_day
+          arguments:
+            column_name: "ticker || '|' || cast(as_of_date as varchar)"
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+      - name: as_of_date
+        data_tests:
+          - not_null
