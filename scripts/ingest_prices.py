@@ -13,7 +13,15 @@ from dotenv import load_dotenv
 load_dotenv()
 
 TIINGO_URL = "https://api.tiingo.com/tiingo/daily/{ticker}/prices"
+TIINGO_KEY_PARAMETER = "/stock-screener/tiingo-api-key"
+AWS_REGION = "us-east-1"
 
+
+def get_tiingo_token():
+    """Read the Tiingo API key from SSM Parameter Store."""
+    ssm = boto3.client("ssm", region_name=AWS_REGION)
+    response = ssm.get_parameter(Name=TIINGO_KEY_PARAMETER, WithDecryption=True)
+    return response["Parameter"]["Value"]
 
 def load_universe(path="dbt/seeds/universe.csv"):
     with open(path) as f:
@@ -39,7 +47,7 @@ def main():
                         help="Save to the backfill folder instead of the daily folder")
     args = parser.parse_args()
 
-    token = os.environ["TIINGO_API_KEY"]
+    token = get_tiingo_token()
     bucket = os.environ["S3_BUCKET"]
     s3 = boto3.client("s3")
 
