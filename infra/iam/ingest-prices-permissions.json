@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadTiingoKey",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:us-east-1:*:parameter/stock-screener/tiingo-api-key"
+    },
+    {
+      "Sid": "ListDailyPrices",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::zs-stock-screener-data",
+      "Condition": {
+        "StringLike": { "s3:prefix": "raw/tiingo/daily_prices/*" }
+      }
+    },
+    {
+      "Sid": "SaveDailyPrices",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::zs-stock-screener-data/raw/tiingo/daily_prices/*"
+    },
+    {
+      "Sid": "WriteLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:*:log-group:/aws/lambda/stock-screener-ingest-prices*"
+    }
+  ]
+}
