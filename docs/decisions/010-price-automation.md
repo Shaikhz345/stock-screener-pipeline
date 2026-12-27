@@ -27,7 +27,8 @@ SEC ingestion stays manual for now.
 - **Partitions:** registered by the pipeline after each load, replacing manual
   MSCK REPAIR TABLE.
 - **Alerts:** email only if tickers are still missing after the retry run,
-  or if a run crashes. A freshness check warns when data is too old.
+  or if a run crashes. A data freshness check was considered and left as a
+  later improvement.
 
 ## Alternatives considered
 
