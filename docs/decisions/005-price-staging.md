@@ -38,3 +38,17 @@ calculated in dbt from raw columns, not taken from the vendor.
 - Against Tiingo's adjClose stored in the Nov 13 backfill: 0.5% to 1.5%
   drift for dividend payers (UPS, CVX, MRK, XOM, KO), confirming that
   stored vendor adjustments go stale
+
+
+  ## Update, 2026-12-27: market holiday filler rows
+
+The first Lambda run returned an extra row for SPUS and SPTE dated 2026-12-25,
+when the market was closed. Volume was 0 and the close repeated Dec 24.
+
+**Decision:** staging keeps a date only if at least one ticker had volume above
+0 that day. Raw files in S3 are unchanged.
+
+**Alternative considered:** dropping every row with volume 0. Rejected because
+a small ETF could have a real trading day with no trades.
+
+**Checked:** no earlier dates in the 10-year history were affected.

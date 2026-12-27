@@ -16,6 +16,15 @@ unioned as (
     select * from backfill
 ),
 
+-- Tiingo sometimes sends filler rows for market holidays (volume 0).
+-- A real trading day has at least one ticker with volume above 0.
+trading_days as (
+    select substr("date", 1, 10) as trading_date
+    from unioned
+    group by substr("date", 1, 10)
+    having max(cast(volume as bigint)) > 0
+),
+
 ranked as (
     select
         *,
@@ -41,3 +50,4 @@ select
     load_type
 from ranked
 where row_rank = 1
+  and substr("date", 1, 10) in (select trading_date from trading_days)
