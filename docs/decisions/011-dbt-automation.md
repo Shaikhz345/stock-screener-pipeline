@@ -1,7 +1,7 @@
 # 011: Automating dbt
 
 **Date:** 2026-12-27
-**Status:** Accepted, not yet built
+**Status:** Accepted, built 2026-12-27
 
 ## Context
 
