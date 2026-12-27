@@ -23,6 +23,16 @@
       "Resource": "arn:aws:s3:::zs-stock-screener-data/raw/tiingo/daily_prices/*"
     },
     {
+      "Sid": "RegisterPricePartitions",
+      "Effect": "Allow",
+      "Action": ["glue:GetTable", "glue:CreatePartition"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:*:catalog",
+        "arn:aws:glue:us-east-1:*:database/stock_screener_raw",
+        "arn:aws:glue:us-east-1:*:table/stock_screener_raw/tiingo_daily_prices"
+      ]
+    },
+    {
       "Sid": "WriteLogs",
       "Effect": "Allow",
       "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],

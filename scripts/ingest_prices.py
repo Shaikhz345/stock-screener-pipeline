@@ -16,6 +16,7 @@ import requests
 TIINGO_URL = "https://api.tiingo.com/tiingo/daily/{ticker}/prices"
 TIINGO_KEY_PARAMETER = "/stock-screener/tiingo-api-key"
 AWS_REGION = "us-east-1"
+GLUE_DATABASE = "stock_screener_raw"
 MARKET_TIMEZONE = ZoneInfo("America/New_York")
 
 
@@ -49,6 +50,22 @@ def saved_tickers(s3, bucket, prefix):
     return {key.removeprefix(prefix).removesuffix(".json") for key in keys}
 
 
+def register_partition(table_name, ingest_date, location):
+    """Tell Athena about a new date folder (replaces MSCK REPAIR TABLE)."""
+    glue = boto3.client("glue", region_name=AWS_REGION)
+    table = glue.get_table(DatabaseName=GLUE_DATABASE, Name=table_name)["Table"]
+    storage = {**table["StorageDescriptor"], "Location": location}
+    try:
+        glue.create_partition(
+            DatabaseName=GLUE_DATABASE,
+            TableName=table_name,
+            PartitionInput={"Values": [ingest_date], "StorageDescriptor": storage},
+        )
+        print(f"Partition {ingest_date} added to {table_name}")
+    except glue.exceptions.AlreadyExistsException:
+        print(f"Partition {ingest_date} already in {table_name}")
+
+
 def run(days=7, backfill=False, missing_only=False):
     """Pull prices, save one file per ticker to S3, and return a summary."""
     bucket = os.environ["S3_BUCKET"]
@@ -61,6 +78,7 @@ def run(days=7, backfill=False, missing_only=False):
     prefix = f"raw/tiingo/{folder}/ingest_date={ingest_date}/"
 
     tickers = load_universe()
+    already_saved = set()
     if missing_only:
         already_saved = saved_tickers(s3, bucket, prefix)
         tickers = [t for t in tickers if t not in already_saved]
@@ -90,6 +108,8 @@ def run(days=7, backfill=False, missing_only=False):
     print(f"\nDone: {succeeded} succeeded, {len(failed)} failed")
     if failed:
         print("Failed tickers:", ", ".join(failed))
+    if succeeded or already_saved:
+        register_partition(f"tiingo_{folder}", ingest_date, f"s3://{bucket}/{prefix}")
     return {"ingest_date": ingest_date, "succeeded": succeeded, "failed": failed}
 
 
