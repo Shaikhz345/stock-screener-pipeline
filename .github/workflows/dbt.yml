@@ -1,0 +1,46 @@
+name: dbt nightly
+
+on:
+  schedule:
+    # 10:17 PM New York time in winter, 11:17 PM in summer, Monday to Friday
+    - cron: "17 3 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: dbt-nightly
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt
+        run: pip install -r requirements.txt
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DBT_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Build models
+        working-directory: dbt
+        run: dbt run
+
+      - name: Run tests
+        working-directory: dbt
+        run: dbt test
