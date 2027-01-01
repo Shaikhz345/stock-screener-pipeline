@@ -77,7 +77,7 @@ cd dbt && dbt seed && dbt run && dbt test
 
 - Automate the SEC refresh and add a data freshness check
 - Add historical share counts, so P/E has a history too
-- Add more stocks and halal screening labels
+- Add more stocks
 - Manage the AWS setup with Terraform
 
 ## Data sources
